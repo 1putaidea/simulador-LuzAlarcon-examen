@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simulador Ciencias Clínicas</title>
+
+<style>
+body{
+font-family:Arial;
+max-width:700px;
+margin:auto;
+padding:20px;
+}
+
+h2{
+text-align:center;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+font-size:16px;
+margin-right:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Simulador Ciencias Clínicas</h2>
+
+<div id="quiz"></div>
+
+<button onclick="siguiente()">Siguiente</button>
+<button onclick="reiniciar()">Nuevo intento</button>
+
+<h3 id="resultado"></h3>
+
+<script>
+
+let banco = [
+
+{
+pregunta:"Según Callista Roy la persona es:",
+opciones:[
+"Un ser con necesidades fisiológicas aisladas",
+"Un sistema adaptativo que responde a estímulos",
+"Un ente espiritual",
+"Un receptor pasivo de cuidados"
+],
+correcta:1
+},
+
+{
+pregunta:"El principio de justicia en bioética implica:",
+opciones:[
+"Tratar solo a pacientes con seguro",
+"Tratar a todos con equidad",
+"Priorizar familiares",
+"Atender solo emergencias"
+],
+correcta:1
+},
+
+{
+pregunta:"Una característica de la disciplina enfermera es:",
+opciones:[
+"Realizar cirugías",
+"Administrar hospitales",
+"Desarrollar conocimiento científico del cuidado",
+"Prescribir medicamentos"
+],
+correcta:2
+},
+
+{
+pregunta:"Según Henderson, si el paciente no puede comer ni vestirse se afecta:",
+opciones:[
+"Respirar",
+"Comer y vestirse",
+"Dormir",
+"Comunicación"
+],
+correcta:1
+},
+
+{
+pregunta:"Abrir ventanas para mejorar ventilación según Nightingale es:",
+opciones:[
+"Cuidado espiritual",
+"Tratamiento médico",
+"Modificación del entorno",
+"Educación sanitaria"
+],
+correcta:2
+},
+
+{
+pregunta:"El principio de autonomía significa:",
+opciones:[
+"Respetar decisiones del paciente",
+"Decidir por el paciente",
+"Priorizar médicos",
+"Priorizar familia"
+],
+correcta:0
+},
+
+{
+pregunta:"La bioética estudia:",
+opciones:[
+"Las enfermedades",
+"Las normas éticas en salud",
+"Las cirugías",
+"Las vacunas"
+],
+correcta:1
+},
+
+{
+pregunta:"Un paciente puede rechazar tratamiento según:",
+opciones:[
+"Autonomía",
+"Justicia",
+"Beneficencia",
+"No maleficencia"
+],
+correcta:0
+},
+
+{
+pregunta:"El cuidado enfermero se centra en:",
+opciones:[
+"La enfermedad",
+"El paciente como ser integral",
+"Los medicamentos",
+"La cirugía"
+],
+correcta:1
+},
+
+{
+pregunta:"El entorno terapéutico incluye:",
+opciones:[
+"Ruido y ventilación",
+"Solo medicamentos",
+"Solo doctores",
+"Solo diagnóstico"
+],
+correcta:0
+}
+
+];
+
+let preguntas = [];
+let indice = 0;
+let puntaje = 0;
+
+function mezclar(array){
+return array.sort(()=>Math.random()-0.5);
+}
+
+function iniciar(){
+
+preguntas = mezclar([...banco]).slice(0,10);
+
+indice = 0;
+puntaje = 0;
+
+document.getElementById("resultado").innerHTML="";
+
+mostrar();
+
+}
+
+function mostrar(){
+
+let p = preguntas[indice];
+
+let html="<h3>Pregunta "+(indice+1)+" de 10</h3>";
+html+="<p>"+p.pregunta+"</p>";
+
+p.opciones.forEach((op,i)=>{
+
+html+=`
+<label>
+<input type="radio" name="op" value="${i}">
+${op}
+</label><br>
+`;
+
+});
+
+document.getElementById("quiz").innerHTML=html;
+
+}
+
+function siguiente(){
+
+let sel=document.querySelector('input[name="op"]:checked');
+
+if(sel){
+
+if(parseInt(sel.value)==preguntas[indice].correcta){
+
+puntaje++;
+
+}
+
+}
+
+indice++;
+
+if(indice<10){
+
+mostrar();
+
+}else{
+
+document.getElementById("quiz").innerHTML="";
+document.getElementById("resultado").innerHTML=
+"Resultado final: "+puntaje+" / 10";
+
+}
+
+}
+
+function reiniciar(){
+
+iniciar();
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+</html>
